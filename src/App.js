@@ -1,24 +1,41 @@
-import logo from './logo.svg';
 import './App.css';
+import { useRef, useState } from 'react';
 
 function App() {
+  const [count, setCount] = useState(0);
+  const [name, setName] = useState('');
+  const refEl = useRef(null);
+
+  const handleIncre = () => {
+    setCount(count + 1);
+  };
+
+  const handleDecre = () => {
+    setCount(count - 1);
+  };
+
+  const handleClear = () => {
+    setName('');
+    refEl.current.focus();
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <div>hello {count}</div>
+
+      <div>
+        <input
+          type="text"
+          ref={refEl}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </div>
+
+      <div><button onClick={handleClear}>Clear</button></div>
+      <div><button onClick={handleIncre}>+</button></div>
+      <div><button onClick={handleDecre}>-</button></div>
+    </>
   );
 }
 
